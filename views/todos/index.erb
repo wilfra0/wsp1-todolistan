@@ -1,1 +1,22 @@
 <img src="/img/glhf.png">
+
+<h2>Todolistan<h2>
+
+<a href="/todos/new">Lägg till ny todo </a>
+
+<ul>
+  <% @todos.each do |todo| %>
+    <li>
+      <a href="/todos/<%= todo["id"]%>">
+			  <%= todo["name"] %>
+		  </a>
+
+    	<form class="delete" action="/todos/<%=todo["id"]%>/delete" method="post">
+       	<input type="submit" value="Ta bort">
+   		</form>
+
+      <a class="edit" href="/todos/<%=todo["id"]%>/edit">Ändra</a>
+
+    </li>
+  <% end %>
+</ul>

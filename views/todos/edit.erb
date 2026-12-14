@@ -1,0 +1,10 @@
+<h2>Uppdatera todo</h2>
+
+<form action="/todos/<%= @todo['id']%>/update" method="post">
+<label>Todo
+    <input type="text" name="name" value="<%= @todo['name']%>">
+</label><label>Beskrivning 
+    <input type="text" name="description" value="<%= @todo['description']%>">
+</label>
+    <input type="submit" value="Uppdatera">
+</form>
